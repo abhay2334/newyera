@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAPPY NEW YEAR 2026</title>
+    <style>
+        body { margin: 0; background: #000; overflow: hidden; font-family: 'Arial Black', sans-serif; height: 100vh; display: flex; justify-content: center; align-items: center; }
+        
+        /* The "Bait" Screen */
+        #gatekeeper {
+            position: fixed; inset: 0; background: #ff007f; color: white;
+            display: flex; flex-direction: column; justify-content: center;
+            align-items: center; z-index: 1000; cursor: pointer; text-align: center;
+        }
+
+        /* Big Hindi Neon Text */
+        #main-content { display: none; text-align: center; z-index: 100; width: 90%; }
+        
+        .hindi-text {
+            font-size: 8vw; line-height: 1.2; font-weight: 900;
+            color: #fff; text-shadow: 0 0 20px #fff, 0 0 40px #ff00de, 0 0 60px #ff00de;
+            animation: bounce 0.3s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: scale(1); }
+            to { transform: scale(1.1) rotate(2deg); }
+        }
+
+        .banana { position: fixed; font-size: 60px; z-index: 50; pointer-events: none; }
+        
+        /* Cute Heart at the end */
+        #heart-final {
+            display: none; font-size: 200px; color: #ff69b4;
+            text-shadow: 0 0 50px #ff69b4; animation: pulse 0.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="gatekeeper">
+        <h1>🎁 मज़ा चाहिए? 🎁</h1>
+        <p>CLICK FOR MAGIC</p>
+    </div>
+
+    <div id="main-content">
+        <div class="hindi-text" id="display-text">थोड़ी सी दारू...</div>
+        <div id="heart-final">💖</div>
+    </div>
+
+    <script>
+        const gate = document.getElementById('gatekeeper');
+        const content = document.getElementById('main-content');
+        const textDiv = document.getElementById('display-text');
+        const finalHeart = document.getElementById('heart-final');
+
+        const shayari = [
+            "थोड़ी सी दारू...",
+            "थोड़ी सी बीयर...",
+            "ओह माय डियर...",
+            "HAPPY NEW YEAR LAUDE! 🍌",
+            "सिर्फ तू ही है...",
+            "मेरी जान है तू!",
+            "मस्त रह तू!"
+        ];
+
+        function startFunnyScream() {
+            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sawtooth'; 
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+
+            // Continuous "Cute but Annoying" Scream/Siren
+            setInterval(() => {
+                const now = audioCtx.currentTime;
+                // Rapid pitch shifting makes it sound like a scream
+                osc.frequency.exponentialRampToValueAtTime(Math.random() * 800 + 400, now + 0.1);
+            }, 100);
+        }
+
+        gate.addEventListener('click', () => {
+            gate.style.display = 'none';
+            content.style.display = 'block';
+            
+            startFunnyScream();
+            startTheParty();
+        });
+
+        function startTheParty() {
+            let i = 0;
+            // Cycle Hindi Text
+            setInterval(() => {
+                textDiv.innerText = shayari[i % shayari.length];
+                textDiv.style.color = i % 2 === 0 ? '#00ffff' : '#ff00de';
+                i++;
+                if (i > 20) { 
+                    textDiv.style.display = 'none';
+                    finalHeart.style.display = 'block';
+                }
+            }, 800);
+
+            // Infinite Banana Rain
+            setInterval(() => {
+                const b = document.createElement('div');
+                b.className = 'banana';
+                // Mixing cute things with bananas
+                const icons = ['🍌', '🍺', '💖', '🔥', '🍌'];
+                b.innerText = icons[Math.floor(Math.random() * icons.length)];
+                b.style.left = Math.random() * 100 + 'vw';
+                b.style.top = '-100px';
+                document.body.appendChild(b);
+
+                let pos = -100;
+                const fall = setInterval(() => {
+                    pos += 10;
+                    b.style.top = pos + 'px';
+                    b.style.transform = `rotate(${pos * 2}deg)`;
+                    if (pos > window.innerHeight) {
+                        clearInterval(fall);
+                        b.remove();
+                    }
+                }, 20);
+            }, 100);
+        }
+    </script>
+</body>
+</html>
